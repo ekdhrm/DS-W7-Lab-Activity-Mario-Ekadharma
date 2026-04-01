@@ -76,8 +76,58 @@ Here is why: the loop condition `current.next != null` becomes `false` when `cur
 
 | Step | `current` | `current.next` | Printed? |
 |---|---|---|---|
-| 1 | Node(1) | Node(2) | Yes |
+| 1 | Node(1) | Node(2) | Yes | 
 | 2 | Node(2) | Node(3) | Yes |
 | 3 | Node(3) | null — **loop stops** | **No** |
 
 **Result:** Output is `1 2` instead of `1 2 3`. The last element is silently dropped every time.
+
+---
+ 
+## Part C — Comparison with Array
+ 
+### 1. Which structure is better for fast random access?
+ 
+**Array** — by a large margin.
+ 
+Arrays store elements in **contiguous memory**, so the CPU can jump directly to any index using a simple formula:
+ 
+```
+address = base_address + (index × element_size)
+```
+ 
+This is an **O(1)** operation regardless of size.
+ 
+A linked list has **no index**. To reach node 50, you must walk the chain one node at a time from `head` — an **O(n)** operation.
+ 
+---
+ 
+### 2. Which structure is better for frequent insertion at the beginning?
+ 
+**Linked list** — it is not close.
+ 
+| Structure | Insert at beginning | Why |
+|---|---|---|
+| Linked list | O(1) | Rewire two pointers only |
+| Array | O(n) | Shift every element one slot right |
+ 
+The larger the array, the more expensive each insertion becomes. A linked list cost stays flat no matter the size.
+ 
+---
+ 
+### 3. Why does a linked list use more memory than an array?
+ 
+Every linked list node carries **two pieces of data**:
+- The **value** it stores
+- A **`next` reference** (pointer to the next node)
+ 
+An array stores values only — no pointers needed because position is implied by index.
+ 
+**Example — storing 5 integers:**
+ 
+| Structure | Memory used |
+|---|---|
+| Array | 5 × (int size) |
+| Linked list | 5 × (int size + pointer size) |
+ 
+The pointer overhead is small per node, but it adds up at scale
